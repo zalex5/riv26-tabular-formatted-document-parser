@@ -15,6 +15,7 @@ import {
     FormControlLabel,
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
+import { getFileType } from "./getFileType";
 import { v4 as uuid } from 'uuid';
 import {Grid, Divider} from "semantic-ui-react";
 import {
@@ -183,7 +184,7 @@ class S3Upload extends Component {
         const fileName = file.name;
         let info;
         const [, , , extension] = /([^.]+)(\.(\w+))?$/.exec(fileName);
-        const mimeType = fileName.slice(fileName.indexOf('.')+1);
+        const mimeType = getFileType(fileName);
         const keyName = uuid().concat("_").concat(fileName.replace(/\.[^/.]+$/, "")).concat("-" + mimeType);
         const key = `${keyName}${extension && '.'}${extension}`;
         addProcessingStatus({id: key, status: "Uploading", expirationTime: Math.floor(new Date().getTime()/1000.0) + 604800});
